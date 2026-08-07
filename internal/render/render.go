@@ -35,6 +35,10 @@ func DefaultStyle() Style {
 // wrapper) ready for the WeChat editor. When standalone is true, it returns
 // a complete HTML document for browser preview.
 func Render(src []byte, style Style, standalone bool) ([]byte, error) {
+	// Strip a UTF-8 BOM left by Windows editors; it would otherwise swallow
+	// the first heading.
+	src = bytes.TrimPrefix(src, []byte{0xEF, 0xBB, 0xBF})
+
 	md := goldmark.New(goldmark.WithExtensions(extension.Table, extension.Strikethrough, extension.Linkify))
 	reader := text.NewReader(src)
 	doc := md.Parser().Parse(reader)
