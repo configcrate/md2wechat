@@ -53,13 +53,26 @@ func Render(src []byte, style Style, standalone bool) ([]byte, error) {
 	if !standalone {
 		return frag, nil
 	}
+	// Standalone preview page: shows the rendered layout plus a one-click
+	// "copy HTML" button so drag-and-drop users never have to touch the
+	// source code (browser copy would grab rendered text, not markup).
 	var out bytes.Buffer
+	escapedFrag := html.EscapeString(string(frag))
 	fmt.Fprintf(&out, `<!DOCTYPE html><html><head><meta charset="utf-8">`)
 	fmt.Fprintf(&out, `<meta name="viewport" content="width=device-width, initial-scale=1">`)
-	fmt.Fprintf(&out, `<title>md2wechat preview</title></head><body style="margin:0;padding:24px;background:#f5f5f5;">`)
-	fmt.Fprintf(&out, `<div style="max-width:677px;margin:0 auto;background:#fff;padding:32px 24px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.08);">`)
+	fmt.Fprintf(&out, `<title>md2wechat preview</title></head><body style="margin:0;padding:24px;background:#f5f5f5;font-family:Segoe UI,Microsoft YaHei,sans-serif;">`)
+	fmt.Fprintf(&out, `<div style="max-width:677px;margin:0 auto;">`)
+	fmt.Fprintf(&out, `<div style="background:#07C160;color:#fff;padding:10px 16px;border-radius:6px;margin-bottom:16px;text-align:center;font-size:15px;">`)
+	fmt.Fprintf(&out, `公众号排版预览（点击下面按钮复制排版代码）</div>`)
+	fmt.Fprintf(&out, `<button onclick="copyHtml()" style="width:100%%;padding:12px 0;font-size:16px;border:none;border-radius:6px;background:#07C160;color:#fff;cursor:pointer;margin-bottom:16px;font-family:inherit;">`)
+	fmt.Fprintf(&out, `复制排版代码 → 去公众号粘贴</button>`)
+	fmt.Fprintf(&out, `<div id="copied" style="display:none;background:#e8f5e9;color:#1b5e20;padding:8px 12px;border-radius:6px;margin-bottom:16px;text-align:center;">已复制！现在到公众号编辑器里按 Ctrl+V 粘贴即可。</div>`)
+	fmt.Fprintf(&out, `<div style="background:#fff;padding:32px 24px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.08);">`)
 	out.Write(frag)
-	fmt.Fprintf(&out, `</div></body></html>`)
+	fmt.Fprintf(&out, `</div></div>`)
+	fmt.Fprintf(&out, `<textarea id="md2wechat-html" style="position:absolute;left:-9999px;top:0;">%s</textarea>`, escapedFrag)
+	fmt.Fprintf(&out, `<script>function copyHtml(){var t=document.getElementById('md2wechat-html');t.style.left='0';t.style.position='fixed';t.focus();t.select();t.setSelectionRange(0,t.value.length);document.execCommand('copy');t.style.left='-9999px';t.style.position='absolute';document.getElementById('copied').style.display='block';}</script>`)
+	fmt.Fprintf(&out, `</body></html>`)
 	return out.Bytes(), nil
 }
 

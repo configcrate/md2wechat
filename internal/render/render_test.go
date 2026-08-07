@@ -137,7 +137,7 @@ func TestStandaloneDocument(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := string(out)
-	for _, want := range []string{"<!DOCTYPE html>", "<html>", "<head>", "<body", "<h1", "</html>"} {
+	for _, want := range []string{"<!DOCTYPE html>", "<html>", "<head>", "<body", "<h1", "</html>", "copyHtml", "textarea"} {
 		if !strings.Contains(s, want) {
 			t.Errorf("standalone doc missing %q", want)
 		}

@@ -23,6 +23,12 @@ go install github.com/configcrate/md2wechat@latest
 
 ## 用法 / Usage
 
+### 方式一：拖拽（推荐，零门槛）
+
+把 `.md` 文件直接**拖到** `md2wechat` 图标上松开，程序自动在同目录生成同名 `.html` 预览文件，并弹出提示框。双击打开预览文件，点绿色按钮「复制排版代码」，到公众号编辑器里 Ctrl+V 粘贴即可。全程不用命令行。
+
+### 方式二：命令行
+
 ```bash
 # 输出HTML片段到终端（复制粘贴到公众号编辑器）
 md2wechat article.md
@@ -41,7 +47,7 @@ md2wechat article.md --font-size 17 --color "#333333" --link-color "#1a73e8"
 
 | Flag | 默认值 / Default | 说明 / Description |
 |------|------|------|
-| `-o` | stdout | 输出文件 / Output file |
+| `-o` | stdout | 输出文件 / Output file（拖拽模式自动生成，无需指定） |
 | `--standalone` | false | 输出完整HTML文档（浏览器预览）/ Full HTML document |
 | `--font-size` | 16 | 正文字号px / Base font size |
 | `--color` | `#3f3f3f` | 正文颜色 / Body text color |
