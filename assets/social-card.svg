@@ -1,0 +1,52 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1117"/>
+      <stop offset="1" stop-color="#161B22"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07C160"/>
+      <stop offset="0.5" stop-color="#58A6FF"/>
+      <stop offset="1" stop-color="#F78166"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+
+  <!-- subtle grid -->
+  <g stroke="#21262D" stroke-width="1" opacity="0.6">
+    <line x1="0" y1="160" x2="1280" y2="160"/>
+    <line x1="0" y1="320" x2="1280" y2="320"/>
+    <line x1="0" y1="480" x2="1280" y2="480"/>
+    <line x1="320" y1="0" x2="320" y2="640"/>
+    <line x1="640" y1="0" x2="640" y2="640"/>
+    <line x1="960" y1="0" x2="960" y2="640"/>
+  </g>
+
+  <!-- WeChat-green bubble with markdown symbol -->
+  <g transform="translate(110 170)">
+    <circle cx="60" cy="60" r="60" fill="#07C160" opacity="0.9"/>
+    <text x="60" y="78" text-anchor="middle" fill="#0D1117" font-family="Menlo,Consolas,monospace" font-size="52" font-weight="700">M↓</text>
+    <circle cx="150" cy="120" r="30" fill="#58A6FF" opacity="0.85"/>
+    <text x="150" y="132" text-anchor="middle" fill="#0D1117" font-family="Menlo,Consolas,monospace" font-size="30" font-weight="700">→</text>
+    <rect x="185" y="95" width="110" height="50" rx="12" fill="#F78166" opacity="0.9"/>
+    <text x="240" y="128" text-anchor="middle" fill="#0D1117" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="26" font-weight="700">WX</text>
+  </g>
+
+  <text x="96" y="470" fill="#F0F6FC" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="72" font-weight="700">
+    md2wechat
+  </text>
+
+  <rect x="98" y="502" width="240" height="6" rx="3" fill="url(#accent)"/>
+
+  <text x="96" y="556" fill="#8B949E" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="28">
+    Markdown → 微信公众号排版 HTML
+  </text>
+  <text x="96" y="596" fill="#8B949E" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22">
+    内联样式 · 本地转换 · 复制即用
+  </text>
+
+  <text x="1184" y="620" text-anchor="end" fill="#58A6FF" font-family="Segoe UI, sans-serif" font-size="20">
+    configcrate.com
+  </text>
+</svg>

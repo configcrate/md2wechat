@@ -1,0 +1,14 @@
+# Binaries
+/md2wechat
+/md2wechat.exe
+
+# Build output
+/dist/
+
+# Test artifacts
+/preview.html
+/test-sample.md
+
+# OS noise
+.DS_Store
+Thumbs.db
