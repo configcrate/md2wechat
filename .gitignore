@@ -12,3 +12,6 @@
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Editor backups
+*.exe~
